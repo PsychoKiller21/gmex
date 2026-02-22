@@ -1,0 +1,73 @@
+# Gmex – Ethereum Block Indexer (Spring Boot + MySQL + Docker Compose)
+
+This project indexes the **most recent 50 Ethereum blocks** using an **Ethereum JSON-RPC endpoint**, stores:
+- Block metadata (number, hash, parent hash, timestamp)
+- All **transaction hashes** present in each stored block
+
+It exposes APIs to query:
+- Stored block by block number
+- Stored transaction hash by hash
+
+---
+
+## Tech Stack
+
+- **Java 21**
+- **Spring Boot**
+- **MySQL 8.4**
+- **Docker Compose** (runs App + DB together)
+- **Lombok**
+- Ethereum JSON-RPC provider (configurable)
+
+---
+
+## Prerequisites (Mac/Linux/Windows)
+
+- Git
+- Docker + Docker Compose v2
+  Verify:
+  ```bash
+  docker --version
+  docker compose version
+
+
+If you are using Colima (like in our setup), make sure it is running:
+
+colima start
+docker context use colima
+docker ps
+
+
+1) Clone the repository
+git clone <YOUR_GITHUB_REPO_URL>
+cd Gmex
+
+2) Create .env file (required)
+Create a file named .env in the project root.
+
+
+Example:
+
+# App
+APP_PORT=8080
+
+# MySQL (host port)
+DB_PORT=3307
+DB_NAME=gmex_db
+
+# Root password (used by MySQL container)
+DB_ROOT_PASSWORD=915Skating@
+
+# App DB user (must NOT be root)
+DB_USER=gmex
+DB_PASSWORD=915Skating@
+
+# Ethereum RPC endpoint
+ETH_RPC_URL=https://cloudflare-eth.com
+
+
+3) Run the application (Docker Compose)
+
+From project root:
+
+docker compose up --build
